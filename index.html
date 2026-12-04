@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kotisivu Rakennus Jorma Teräs</title>
+    <meta name="description" content="Rakennus Jorma Teräs – luotettavat rakennus- ja remonttipalvelut. Pyydä ilmainen tarjous.">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+
+    <!-- ===== Header / navigation ===== -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="logo">Rakennus <strong>Jorma Teräs</strong></a>
+        <nav class="main-nav" aria-label="Päävalikko">
+          <a href="#palvelut">Palvelut</a>
+          <a href="#meista">Meistä</a>
+          <a href="#referenssit">Referenssit</a>
+          <a href="#yhteystiedot" class="btn btn-small">Pyydä tarjous</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ===== Hero ===== -->
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">Rakentamista ammattitaidolla</p>
+          <h1>Kestävää laatua – uudisrakentamisesta remontteihin</h1>
+          <p class="lead">
+            Toteutamme omakotitalot, saneeraukset ja korjaustyöt sovitussa aikataulussa
+            ja budjetissa. <!-- TODO: muokkaa yrityksen omaksi esittelyksi -->
+          </p>
+          <div class="hero-actions">
+            <a href="#yhteystiedot" class="btn">Pyydä ilmainen tarjous</a>
+            <a href="#palvelut" class="btn btn-outline">Tutustu palveluihin</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Services ===== -->
+      <section id="palvelut" class="section">
+        <div class="container">
+          <h2>Palvelut</h2>
+          <div class="cards">
+            <article class="card">
+              <h3>Uudisrakentaminen</h3>
+              <p>Omakotitalot, vapaa-ajan asunnot ja piharakennukset perustuksista avaimet käteen -toimitukseen.</p>
+            </article>
+            <article class="card">
+              <h3>Remontit ja saneeraukset</h3>
+              <p>Kylpyhuoneet, keittiöt, julkisivut ja sisätilojen kokonaisremontit.</p>
+            </article>
+            <article class="card">
+              <h3>Kattotyöt</h3>
+              <p>Kattojen uusiminen, korjaus ja huolto sekä räystäs- ja kourutyöt.</p>
+            </article>
+            <article class="card">
+              <h3>Terassit ja piharakenteet</h3>
+              <p>Terassit, aidat, katokset ja muut piha-alueen puurakenteet.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== About / why us ===== -->
+      <section id="meista" class="section section-alt">
+        <div class="container two-col">
+          <div>
+            <h2>Meistä</h2>
+            <p>
+              Rakennus Jorma Teräs on [paikkakunta]-lainen rakennusalan yritys, jolla on yli
+              [XX] vuoden kokemus. <!-- TODO: täydennä -->
+            </p>
+            <p>
+              Hoidamme projektin alusta loppuun – suunnittelusta ja luvista viimeistelyyn asti.
+            </p>
+          </div>
+          <ul class="features">
+            <li><strong>Kiinteä hinta</strong> – ei yllätyksiä laskussa</li>
+            <li><strong>Pidämme aikataulut</strong> – sovittu on sovittu</li>
+            <li><strong>Vastuuvakuutettu</strong> ja tilaajavastuu kunnossa</li>
+            <li><strong>Kotitalousvähennys</strong> – autamme hakemisessa</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== References / projects ===== -->
+      <section id="referenssit" class="section">
+        <div class="container">
+          <h2>Referenssit</h2>
+          <div class="gallery">
+            <!-- TODO: korvaa placeholderit kuvilla, esim. <img src="images/projekti1.jpg" alt="..."> -->
+            <figure><div class="img-placeholder">Kuva 1</div><figcaption>Omakotitalo, [paikkakunta]</figcaption></figure>
+            <figure><div class="img-placeholder">Kuva 2</div><figcaption>Kylpyhuoneremontti</figcaption></figure>
+            <figure><div class="img-placeholder">Kuva 3</div><figcaption>Terassi ja katos</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Contact ===== -->
+      <section id="yhteystiedot" class="section section-dark">
+        <div class="container two-col">
+          <div>
+            <h2>Pyydä tarjous</h2>
+            <p>Kerro projektistasi – vastaamme yleensä yhden arkipäivän kuluessa.</p>
+            <ul class="contact-list">
+              <li>Puhelin: <a href="tel:+358000000000">+358 00 000 0000</a></li>
+              <li>Sähköposti: <a href="mailto:info@example.fi">info@example.fi</a></li>
+              <li>Toiminta-alue: [alue]</li>
+              <li>Y-tunnus: 0000000-0</li>
+            </ul>
+          </div>
+          <!-- TODO: lomake tarvitsee lähetyspalvelun (esim. Formspree), GitHub Pages ei käsittele lomakkeita -->
+          <form class="contact-form" action="#" method="post">
+            <label>Nimi <input type="text" name="nimi" required></label>
+            <label>Puhelin tai sähköposti <input type="text" name="yhteystieto" required></label>
+            <label>Viesti <textarea name="viesti" rows="4"></textarea></label>
+            <button type="submit" class="btn">Lähetä</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 Rakennus Jorma Teräs</p>
+      </div>
+    </footer>
+
+  </body>
+</html>

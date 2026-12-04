@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.pagescms/
+.wrangler/
+.data/
+.env*
+!.env.example
+.dev.vars*
