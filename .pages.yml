@@ -2,14 +2,114 @@ media:
   - name: site-images
     label: Site images
     input: assets
-    output: assets
+    output: /assets
   - name: brand-assets
     label: Brand assets
     input: jorma-teras
-    output: jorma-teras
+    output: /jorma-teras
 
 content:
-  - name: homepage
-    label: Homepage
+  - name: palvelut
+    label: Palvelut
     type: file
-    path: index.html
+    path: _data/palvelut.yml
+    fields:
+      - name: eyebrow
+        label: Section label
+        type: string
+        required: true
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: description
+        label: Intro text
+        type: text
+      - name: items
+        label: Services
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Service name
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+  - name: kohteita
+    label: Kohteita
+    type: file
+    path: _data/kohteita.yml
+    fields:
+      - name: eyebrow
+        label: Section label
+        type: string
+        required: true
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: description
+        label: Intro text
+        type: text
+      - name: items
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - name: category
+            label: Category
+            type: string
+            required: true
+          - name: title
+            label: Project name
+            type: string
+            required: true
+          - name: image
+            label: Project image
+            type: image
+            required: true
+            options:
+              media: site-images
+          - name: alt
+            label: Image description
+            type: text
+            required: true
+  - name: uutiset
+    label: Uutiset
+    type: file
+    path: _data/uutiset.yml
+    fields:
+      - name: eyebrow
+        label: Section label
+        type: string
+        required: true
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: description
+        label: Intro text
+        type: text
+      - name: items
+        label: News
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Date
+            type: date
+            required: true
+          - name: title
+            label: News title
+            type: string
+            required: true
+          - name: summary
+            label: Summary
+            type: text
+            required: true
+          - name: body
+            label: Text
+            type: text

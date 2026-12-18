@@ -1,0 +1,16 @@
+eyebrow: Kädenjälkemme
+title: Kohteita
+description: Esimerkkejä rakennus- ja remonttitöistä.
+items:
+  - category: Ulkotilat
+    title: Terassi ja katos
+    image: /assets/terassi.jpg
+    alt: Tilava puuterassi katoksen alla
+  - category: Sisäremontti
+    title: Saunan viimeistely
+    image: /assets/tulisija.jpg
+    alt: Puulämmitteinen kiuas vaaleassa saunatilassa
+  - category: Rakennustyöt
+    title: Sisätilan rakentaminen
+    image: /assets/sisaremontti.jpg
+    alt: Rakenteilla oleva puupintainen sisätila

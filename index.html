@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="fi">
   <head>
@@ -19,6 +22,7 @@
           <a href="#palvelut">Palvelut</a>
           <a href="#yritys">Yritys</a>
           <a href="#kohteet">Kohteita</a>
+          {% if site.data.uutiset.items.size > 0 %}<a href="#uutiset">Uutiset</a>{% endif %}
           <a class="nav-cta" href="#yhteys">Ota yhteyttä <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
@@ -53,20 +57,18 @@
       <section class="services section" id="palvelut">
         <div class="container">
           <div class="section-heading">
-            <div><p class="eyebrow eyebrow-dark">Mitä teemme</p><h2>Palvelut</h2></div>
-            <p>Yksi yhteydenotto riittää alkuun. Katsotaan yhdessä, mitä projektisi tarvitsee.</p>
+            <div><p class="eyebrow eyebrow-dark">{{ site.data.palvelut.eyebrow | escape }}</p><h2>{{ site.data.palvelut.title | escape }}</h2></div>
+            <p>{{ site.data.palvelut.description | escape }}</p>
           </div>
           <div class="service-list">
-            <article class="service-item"><span class="service-no">01</span>
-              <h3>Remontointi</h3>
-              <p>Kodin päivitykset ja laajemmat saneeraukset harkitusti toteutettuna.</p>
-            <span class="service-arrow" aria-hidden="true">↗</span></article>
-              <article class="service-item"><span class="service-no">02</span>
-              <h3>Rakentaminen</h3>
-              <p>Uudet tilat ja rakennelmat tarpeidesi ja suunnitelmiesi mukaan.</p>
-              <span class="service-arrow" aria-hidden="true">↗</span></article>
-            <article class="service-item"><span class="service-no">03</span><h3>Terassit ja piharakenteet</h3><p>Ulkotilat, joissa on helppo viihtyä ja jotka kestävät käyttöä.</p><span class="service-arrow" aria-hidden="true">↗</span></article>
-            <article class="service-item"><span class="service-no">04</span><h3>Sisätilojen viimeistely</h3><p>Pintojen, tilojen ja yksityiskohtien kunnostukset siistillä otteella.</p><span class="service-arrow" aria-hidden="true">↗</span></article>
+            {% for item in site.data.palvelut.items %}
+            <article class="service-item">
+              <span class="service-no">{{ forloop.index | prepend: '0' }}</span>
+              <h3>{{ item.title | escape }}</h3>
+              <p>{{ item.description | escape }}</p>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </article>
+            {% endfor %}
           </div>
         </div>
       </section>
@@ -74,16 +76,39 @@
       <section class="projects section" id="kohteet">
         <div class="container">
           <div class="section-heading project-heading">
-            <div><p class="eyebrow">Kädenjälkemme</p><h2>Kohteita</h2></div>
-            <p>Esimerkkejä rakennus- ja remonttitöistä.</p>
+            <div><p class="eyebrow">{{ site.data.kohteita.eyebrow | escape }}</p><h2>{{ site.data.kohteita.title | escape }}</h2></div>
+            <p>{{ site.data.kohteita.description | escape }}</p>
           </div>
           <div class="project-grid">
-            <figure class="project project-large"><img src="assets/terassi.jpg" alt="Tilava puuterassi katoksen alla" loading="lazy"><figcaption><span>Ulkotilat</span><strong>Terassi ja katos</strong></figcaption></figure>
-            <figure class="project"><img src="assets/tulisija.jpg" alt="Puulämmitteinen kiuas vaaleassa saunatilassa" loading="lazy"><figcaption><span>Sisäremontti</span><strong>Saunan viimeistely</strong></figcaption></figure>
-            <figure class="project"><img src="assets/sisaremontti.jpg" alt="Rakenteilla oleva puupintainen sisätila" loading="lazy"><figcaption><span>Rakennustyöt</span><strong>Sisätilan rakentaminen</strong></figcaption></figure>
+            {% for item in site.data.kohteita.items %}
+            <figure class="project{% if forloop.first %} project-large{% endif %}">
+              <img src="{{ item.image | relative_url }}" alt="{{ item.alt | escape }}" loading="lazy">
+              <figcaption><span>{{ item.category | escape }}</span><strong>{{ item.title | escape }}</strong></figcaption>
+            </figure>
+            {% endfor %}
           </div>
         </div>
       </section>
+
+      {% if site.data.uutiset.items.size > 0 %}
+      <section class="news section" id="uutiset">
+        <div class="container">
+          <div class="section-heading">
+            <div><p class="eyebrow eyebrow-dark">{{ site.data.uutiset.eyebrow | escape }}</p><h2>{{ site.data.uutiset.title | escape }}</h2></div>
+            <p>{{ site.data.uutiset.description | escape }}</p>
+          </div>
+          <div class="news-list">
+            {% assign news_items = site.data.uutiset.items | sort: 'date' | reverse %}
+            {% for item in news_items %}
+            <article class="news-item">
+              <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%d.%m.%Y" }}</time>
+              <div><h3>{{ item.title | escape }}</h3><p>{{ item.summary | escape }}</p>{% if item.body %}<p>{{ item.body | escape | newline_to_br }}</p>{% endif %}</div>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+      {% endif %}
 
       <section class="contact section" id="yhteys">
         <div class="container contact-grid">
