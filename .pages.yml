@@ -1,0 +1,15 @@
+media:
+  - name: site-images
+    label: Site images
+    input: assets
+    output: assets
+  - name: brand-assets
+    label: Brand assets
+    input: jorma-teras
+    output: jorma-teras
+
+content:
+  - name: homepage
+    label: Homepage
+    type: file
+    path: index.html
